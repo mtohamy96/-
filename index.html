@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8f5"><meta name="description" content="تطبيق بسيط لمتابعة مواعيد أدويتك وتسجيل الجرعات.">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+  <title>جرعتي — متابعة الدواء</title>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#" aria-label="جرعتي - الرئيسية"><span class="brand-icon">✚</span><span>جرعتي</span></a><button id="installBtn" class="install-btn" hidden>تثبيت التطبيق</button></header>
+  <main class="layout">
+    <section class="welcome"><div><p class="eyebrow">رعايتك اليومية، أبسط</p><h1>خليك فاكر <span>جرعتك</span></h1><p class="sub">تابع أدويتك ومواعيدها في مكان واحد.</p></div><div class="date-card"><span id="todayDate"></span><strong id="todayCount">٠ جرعات اليوم</strong></div></section>
+    <section class="summary" aria-label="ملخص اليوم"><div class="summary-icon">◷</div><div class="summary-copy"><strong id="summaryTitle">ابدأ بإضافة أدويتك</strong><span id="summaryText">هتظهر مواعيد جرعاتك هنا.</span></div><div class="progress"><span id="progressText">٠ / ٠</span><div class="progress-track"><i id="progressBar"></i></div></div></section>
+    <div class="section-head"><div><h2>أدوية اليوم</h2><p>مواعيد جرعاتك اليومية</p></div><button class="primary-btn" id="addBtn"><span>＋</span> إضافة دواء</button></div>
+    <section id="medList" class="med-list"></section>
+    <section class="install-hint" id="installHint"><span class="hint-icon">⌂</span><div><strong>خلي جرعتي على موبايلك</strong><p>ثبّت التطبيق عشان تفتحه بسرعة من الشاشة الرئيسية.</p></div><button id="hintInstall" class="text-btn">اعرف إزاي <span>←</span></button></section>
+    <footer>بياناتك محفوظة على جهازك. جرعتي مش بديل عن نصيحة طبيبك.</footer>
+  </main>
+  <dialog id="medDialog"><form id="medForm" method="dialog"><div class="modal-head"><div><p class="eyebrow">تنظيم جرعاتك</p><h2 id="dialogTitle">إضافة دواء</h2></div><button type="button" class="close-btn" id="closeDialog" aria-label="إغلاق">×</button></div>
+    <label>اسم الدواء<input name="name" required maxlength="60" placeholder="مثال: فيتامين د"></label>
+    <div class="form-row"><label>الجرعة<input name="dose" maxlength="40" placeholder="مثال: قرص واحد"></label><label>وقت الجرعة<input name="time" type="time" required></label></div>
+    <label>ملاحظات <span class="optional">اختياري</span><input name="note" maxlength="100" placeholder="مثال: بعد الأكل"></label>
+    <p class="form-error" id="formError" hidden></p><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelBtn">إلغاء</button><button class="primary-btn" type="submit">حفظ الدواء</button></div>
+  </form></dialog>
+  <dialog id="helpDialog"><form method="dialog"><div class="modal-head"><div><p class="eyebrow">التثبيت على الموبايل</p><h2>افتح جرعتي بسهولة</h2></div><button type="button" class="close-btn" id="closeHelp" aria-label="إغلاق">×</button></div><div class="help-copy"><p><b>على iPhone:</b> افتح الصفحة في Safari، اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».</p><p><b>على Android:</b> افتح الصفحة في Chrome واضغط «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p><p>لازم تفتح التطبيق من رابط آمن (HTTPS) عشان التثبيت يشتغل.</p></div></form></dialog>
+  <script src="app.js" defer></script>
+</body></html>
